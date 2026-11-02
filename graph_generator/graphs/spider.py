@@ -33,7 +33,6 @@ def make_one_dimensional_chart(ax: PolarAxes, angles: np.ndarray, data: ToGraph)
     values = np.concatenate((values, [values[0]]))
 
     ax.plot(angles, values, marker="o")
-    ax.fill(angles, values, alpha=0.25)
 
 
 def make_two_dimensional_chart(ax: PolarAxes, angles: np.ndarray, data: ToGraph, config: Graph):
@@ -53,4 +52,3 @@ def make_two_dimensional_chart(ax: PolarAxes, angles: np.ndarray, data: ToGraph,
     for series_name, values in zip(data.labels[top].values, top_data):
         values = np.concatenate((values, [values[bottom]]))  # Close the plot
         ax.plot(angles, values, marker="o", label=series_name)
-        ax.fill(angles, values, alpha=0.25)

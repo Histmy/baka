@@ -1,5 +1,5 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import numpy as np
 import openpyxl
@@ -72,12 +72,12 @@ def craft_table_info(sheet: Worksheet, table: ParsedTable) -> TableInfo:
 
     # check for last row
     last_row = top
-    while sheet.cell(row=last_row + 1, column=left).value is not None:
+    while sheet.cell(row=last_row + 1, column=left).value is not None or sheet.cell(row=last_row + 1, column=left + 1).value is not None:
         last_row += 1
 
     # check for last column
     last_column = left
-    while sheet.cell(row=top, column=last_column + 1).value is not None:
+    while sheet.cell(row=top, column=last_column + 1).value is not None or sheet.cell(row=top + 1, column=last_column + 1).value is not None:
         last_column += 1
 
     return TableInfo(

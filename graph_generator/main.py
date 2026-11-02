@@ -1,4 +1,5 @@
 from pathlib import Path
+from sys import argv
 from typing import Optional
 
 import matplotlib.pyplot as plt
@@ -12,7 +13,12 @@ from graph_generator.graphs.line import make_line_chart
 from graph_generator.graphs.pie import make_pie_chart
 from graph_generator.graphs.spider import make_spider_chart
 from graph_generator.loader import load_data
-from graph_generator.parser import ParsedFilter, ParsedTable, load_simple_config, load_split_config
+from graph_generator.parser import (
+    ParsedFilter,
+    ParsedTable,
+    load_simple_config,
+    load_split_config,
+)
 from graph_generator.post_process import PostProcess
 
 
@@ -142,18 +148,26 @@ def generate(tables: dict[str, ParsedTable], filters: dict[str, ParsedFilter], p
 
 
 def make_simple(config_file: str, output_path: Path) -> None:
-    # I know about the unpack operator, but Mypy doesn't like it
-    tables, filters, post_processing, graph_config = load_simple_config(config_file)
-    generate(tables, filters, post_processing, graph_config, output_path)
+    generate(*load_simple_config(config_file), output_path)
 
 
 def make_split(tables_file: str, graph_file: str, output_path: Path) -> None:
-    tables, filters, post_processing, graph_config = load_split_config(tables_file, graph_file)
-    generate(tables, filters, post_processing, graph_config, output_path)
+    generate(*load_split_config(tables_file, graph_file), output_path)
 
 
 # When started from command line
-def main() -> None: ...
+def main() -> None:
+    args = argv[1:]
+    if len(args) < 2:
+        print("Usage:")
+        print(f"  {argv[0]} <config_file> <output_path>")
+        print(f"  {argv[0]} <tables_file> <graph_file> <output_path>")
+        return
+
+    if len(args) == 2:
+        make_simple(args[0], Path(args[1]))
+    elif len(args) == 3:
+        make_split(args[0], args[1], Path(args[2]))
 
 
 def test() -> None:
@@ -185,5 +199,5 @@ def test() -> None:
 
 
 if __name__ == "__main__":
-    # main()
-    test()
+    main()
+    #test()

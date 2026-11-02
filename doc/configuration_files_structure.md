@@ -1,6 +1,6 @@
 # Configuration of graphs
 
-A graph is generated from a `TOML` file(s). It may either be a single file containing the table definition and filtering with the settings specific to the graph, or it may be generated from a file containing definitons of the tables and their generic filtering, and a separate file, that includes tables from this file, may optionally add or override any filters for those tables and define the graph settings.
+A graph is generated from a `TOML` file(s). It may either be a single file containing the table definition, filtering and settings specific to the graph, or it may be generated from a file containing definitons of the tables and their generic filtering, and a separate file, that includes tables from the first file, may optionally add or override any filters for those tables and define the graph settings.
 
 ## Sections of the graph configuration
 
@@ -22,7 +22,7 @@ path = "path/to/workbook2.xlsx"
 
 ### Table definitions
 
-If user wants to specify just one table, they can define it in a section `[table]`. Otherwise they must name each table and define them in section `[tables]`, like `[tables.Table1]`, `[tables.Table2]` etc.
+If a user wants to specify just one table, they can define it in a section `[table]`. Otherwise they must name each table and define them in section `[tables]`, like `[tables.Table1]`, `[tables.Table2]` etc.
 
 Tables may either include the path to the workbook they are located in, or they may refer to a workbook defined in the `[workbooks]` section. They must also specify the sheet name where the table is located.
 
@@ -33,8 +33,8 @@ Example:
 ```toml
 [table]
 source_file = "path/to/workbook.xlsx"
-row_header = "A"
-column_header = 1
+row_header.country = "A"
+column_header.year = 1
 ```
 or
 
@@ -42,13 +42,13 @@ or
 [table.one]
 workbook = "one"
 sheet = "Sheet1"
-row_header = "A"
-column_header = 1
+row_header.country = "A"
+column_header.year = 1
 
 [table.two]
 workbook = "two"
 sheet = "Sheet2"
-row_header = "B"
+row_header.country = "B"
 column_header.year = 2
 column_header.month = 3
 ```
@@ -61,20 +61,50 @@ Example:
 
 ```toml
 [filter]
-row_header = ["Row1", "Row2", "Row3"]
-column_header = ["Column1", "Column2"]
+row_header.country = ["Row1", "Row2", "Row3"]
+column_header.year = ["Column1", "Column2"]
 ```
 or
 
 ```toml
 [filters.one]
-row_header = ["Row1", "Row2", "Row3"]
+row_header.country = ["Row1", "Row2", "Row3"]
 column_header.year = [2020, 2021]
 column_header.month = ["January", "February"]
 
 [filters.two]
-row_header.name = ["RowA", "RowB"]
-column_header = ["ColumnX", "ColumnY", "ColumnZ"]
+row_header.country = ["RowA", "RowB"]
+column_header.year = ["ColumnX", "ColumnY", "ColumnZ"]
+```
+
+### Post processing
+
+When the graph includes data from two or more tables it is necessary to specify how the data from those tables should be combined. There are three options: `sum`, `ratio` and `merge` which are specified in the `join_type` key.
+
+The `sum` option will sum all values in a series indicated by the `merge_by` key. It is useful for example when comparing countries across multiple years with different data sources.
+
+The `ratio` option will calculate the ratio of the values in the series indicated by the `merge_by` key. It is useful for example for showing the ratio between two groups across multiple years.
+
+The `merge` option will simply merge the values in the series indicated by the `merge_by` key and mark the common name of each series with the name of the table it came from. It is useful for example when there are multiple related data in different tables that should just appear next to each other in the same graph.
+
+Example:
+
+```toml
+[tables.Table1]
+workbook = "one"
+sheet = "Sheet1"
+row_header.country = "A"
+column_header.year = 1
+
+[tables.Table2]
+workbook = "two"
+sheet = "Sheet2"
+row_header.country = "B"
+column_header.year = 2
+
+[post_processing]
+join_type = "sum"
+merge_by = "year"
 ```
 
 ### Graph settings
@@ -109,12 +139,12 @@ path = "path/to/workbook.xlsx"
 [table]
 workbook = "one"
 sheet = "Sheet1"
-row_header = "A"
-column_header = 1
+row_header.country = "A"
+column_header.year = 1
 
 [filter]
-row_header = ["Row1", "Row2", "Row3"]
-column_header = ["Column1", "Column2"]
+row_header.country = ["Row1", "Row2", "Row3"]
+column_header.year = ["Column1", "Column2"]
 
 [graph]
 type = "bar"
@@ -139,19 +169,19 @@ path = "path/to/workbook2.xlsx"
 [tables.Table1]
 workbook = "one"
 sheet = "Sheet1"
-row_header = "A"
-column_header = 1
+row_header.country = "A"
+column_header.year = 1
 
 [tables.Table2]
 workbook = "two"
 sheet = "Sheet2"
-row_header = "B"
+row_header.country = "B"
 column_header.year = 2
 column_header.month = 3
 
 [filters.Table1]
-row_header = ["Row1", "Row2", "Row3"]
-column_header = ["Column1", "Column2"]
+row_header.country = ["Row1", "Row2", "Row3"]
+column_header.year = ["Column1", "Column2"]
 ```
 
 Example of the second file:
@@ -160,8 +190,8 @@ Example of the second file:
 include_tables = ["Table1", "Table2"]
 
 [filters.Table2]
-row_header.name = ["RowA", "RowB"]
-column_header = ["ColumnX", "ColumnY", "ColumnZ"]
+row_header.country = ["RowA", "RowB"]
+column_header.year = ["ColumnX", "ColumnY", "ColumnZ"]
 
 [graph]
 type = "line"
@@ -170,7 +200,7 @@ title = "My Line Graph"
 
 ## Differences in the GUI
 
-In the GUI for the graph definitions, the user specifies the workbooks, tables with filters and each graph in different files.
+In the GUI for the graph definitions, the user specifies the workbooks, tables with filters and each graph in different files and with minor details.
 
 The workbooks follow the same structure as described above.
 
