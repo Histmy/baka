@@ -1,5 +1,14 @@
+[project]
+name = "baka"
+version = "0.1.0"
+description = "GUI and CLI tool for building and embedding graphs."
+dependencies = ["flet", "flet-code-editor", "flet-code-editor-dsl"]
+
 [tool.ruff.lint]
 ignore = ["UP045"]
 
 [tool.pyright]
 typeCheckingMode = "standard"
+
+[tool.flet]
+desktop_flavor = "full"

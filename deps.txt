@@ -1,5 +1,7 @@
 attrs
 flet
+flet-code-editor
+flet-code-editor-dsl
 matplotlib
 numpy
 openpyxl
