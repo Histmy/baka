@@ -73,7 +73,7 @@ class LeftSide:
         return ft.Container(
             width=260,
             bgcolor=ft.Colors.BLUE_GREY_50,
-            padding=ft.padding.all(8),
+            padding=ft.Padding.all(8),
             content=ft.Column(
                 [
                     toolbar_row,

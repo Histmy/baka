@@ -17,13 +17,13 @@ class WelcomeWindow:
                 ft.Text("Welcome to MyApp", size=30, weight=ft.FontWeight.BOLD),
                 ft.Row(
                     [
-                        ft.ElevatedButton(
-                            "Create New Project",
+                        ft.Button(
+                            content="Create New Project",
                             icon=ft.Icons.CREATE_NEW_FOLDER,
                             on_click=self._create_new_project,
                         ),
-                        ft.ElevatedButton(
-                            "Open Existing Project",
+                        ft.Button(
+                            content="Open Existing Project",
                             icon=ft.Icons.FOLDER_OPEN,
                             on_click=self._open_existing_project,
                         ),

@@ -28,8 +28,8 @@ class EditTableDialog:
             content=ft.Column(
                 [
                     self._name_field,
-                    ft.ElevatedButton(
-                        "Open in Editor",
+                    ft.Button(
+                        content="Open in Editor",
                         icon=ft.Icons.EDIT,
                         on_click=self._open_editor,
                     ),
@@ -39,8 +39,8 @@ class EditTableDialog:
                 width=340,
             ),
             actions=[
-                ft.TextButton("Cancel", on_click=self._cancel),
-                ft.ElevatedButton("Save", on_click=self._save),
+                ft.TextButton(content="Cancel", on_click=self._cancel),
+                ft.Button(content="Save", on_click=self._save),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
         )

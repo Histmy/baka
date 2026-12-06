@@ -30,22 +30,22 @@ class GraphSelect:
         self._redraw()
 
         return ft.Container(
-            padding=ft.padding.all(24),
+            padding=ft.Padding.all(24),
             content=ft.Column(
                 [
                     ft.Divider(),
                     self._dropdown,
                     ft.Row(
                         [
-                            ft.ElevatedButton(
-                                "Edit",
+                            ft.Button(
+                                content="Edit",
                                 icon=ft.Icons.EDIT,
                                 bgcolor=ft.Colors.BLUE_GREY_800,
                                 color=ft.Colors.WHITE,
                                 on_click=self._edit,
                             ),
-                            ft.ElevatedButton(
-                                "Rename",
+                            ft.Button(
+                                content="Rename",
                                 icon=ft.Icons.DRIVE_FILE_RENAME_OUTLINE,
                                 bgcolor=ft.Colors.BLUE_GREY_800,
                                 color=ft.Colors.WHITE,

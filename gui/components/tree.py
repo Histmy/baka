@@ -43,7 +43,7 @@ class Tree(ft.Column):
         header = ft.GestureDetector(
             on_tap=lambda _, wb=workbook: self._select_workbook(wb.id),
             content=ft.Container(
-                padding=ft.padding.symmetric(vertical=4, horizontal=8),
+                padding=ft.Padding.symmetric(vertical=4, horizontal=8),
                 bgcolor=ft.Colors.BLUE_200 if selected_id == workbook.id else None,
                 border_radius=4,
                 content=ft.Row(

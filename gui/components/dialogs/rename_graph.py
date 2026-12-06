@@ -30,8 +30,8 @@ class RenameGraph:
                 width=340,
             ),
             actions=[
-                ft.TextButton("Cancel", on_click=self._cancel),
-                ft.ElevatedButton("Save", on_click=self._save),
+                ft.TextButton(content="Cancel", on_click=self._cancel),
+                ft.Button(content="Save", on_click=self._save),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
         )

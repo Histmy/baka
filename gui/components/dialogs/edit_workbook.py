@@ -37,8 +37,8 @@ class EditWorkbookDialog:
                         ],
                         spacing=6,
                     ),
-                    ft.ElevatedButton(
-                        "Change Source…",
+                    ft.Button(
+                        content="Change Source…",
                         icon=ft.Icons.FOLDER_OPEN,
                         on_click=self._pick_file,
                     ),
@@ -48,8 +48,8 @@ class EditWorkbookDialog:
                 width=380,
             ),
             actions=[
-                ft.TextButton("Cancel", on_click=self._cancel),
-                ft.ElevatedButton("Save", on_click=self._save),
+                ft.TextButton(content="Cancel", on_click=self._cancel),
+                ft.Button(content="Save", on_click=self._save),
             ],
             actions_alignment=ft.MainAxisAlignment.END,
         )

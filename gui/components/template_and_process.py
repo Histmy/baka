@@ -34,13 +34,13 @@ class TemplateAndProcess:
 
     def build(self) -> ft.Container:
         return ft.Container(
-            padding=ft.padding.symmetric(horizontal=24, vertical=16),
+            padding=ft.Padding.symmetric(horizontal=24, vertical=16),
             content=ft.Row(
                 [
                     ft.Row(
                         [
-                            ft.ElevatedButton(
-                                "Select Template",
+                            ft.Button(
+                                content="Select Template",
                                 icon=ft.Icons.DESCRIPTION,
                                 on_click=self._select_template,
                             ),
@@ -51,15 +51,15 @@ class TemplateAndProcess:
                     ft.Container(expand=True),
                     ft.Column(
                         [
-                            ft.ElevatedButton(
-                                "Process",
+                            ft.Button(
+                                content="Process",
                                 icon=ft.Icons.PLAY_ARROW,
                                 bgcolor=ft.Colors.TEAL_700,
                                 color=ft.Colors.WHITE,
                                 on_click=self._process,
                             ),
-                            ft.ElevatedButton(
-                                "Render Graphs Only",
+                            ft.Button(
+                                content="Render Graphs Only",
                                 icon=ft.Icons.VIEW_COMFY,
                                 bgcolor=ft.Colors.BLUE_700,
                                 color=ft.Colors.WHITE,
@@ -168,7 +168,7 @@ class TemplateAndProcess:
             dialog.open = False
             self._page.update()
 
-        dialog = ft.AlertDialog(title=ft.Text(title), content=content, actions=[ft.ElevatedButton("Close", on_click=lambda _: close())])
+        dialog = ft.AlertDialog(title=ft.Text(title), content=content, actions=[ft.Button(content="Close", on_click=lambda _: close())])
 
         self._page.overlay.append(dialog)
 

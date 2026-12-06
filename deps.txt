@@ -1,5 +1,5 @@
 attrs
-flet==0.84
+flet
 matplotlib
 numpy
 openpyxl
