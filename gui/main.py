@@ -8,7 +8,7 @@ from gui.windows.welcome import WelcomeWindow
 def main(page: ft.Page):
     page.title = "MyApp"
     page.theme_mode = ft.ThemeMode.LIGHT
-    page.window.width = 1100
+    page.window.width = 1300
     page.window.height = 720
     page.window.min_width = 800
     page.window.min_height = 500

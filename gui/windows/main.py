@@ -2,6 +2,7 @@ import flet as ft
 
 from gui.app_state import AppState
 from gui.components import right_side
+from gui.components.graph_list import GraphList
 from gui.components.left_side import LeftSide
 from gui.components.toolbar import Toolbar
 
@@ -45,6 +46,7 @@ class MainWindow:
 
         # ── Layout: left drawer + right content ──────────────────────────────────
         left = LeftSide(self._page, self._state)
+        middle = GraphList(self._page, self._state)
         right = right_side.build(self._page, self._state)
 
         self._page.window.prevent_close = True
@@ -53,6 +55,8 @@ class MainWindow:
         return ft.Row(
             [
                 left.build(),
+                ft.VerticalDivider(width=1),
+                middle.build(),
                 ft.VerticalDivider(width=1),
                 right,
             ],
