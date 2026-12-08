@@ -102,8 +102,17 @@ class TemplateAndProcess:
 
         for graph in self._state.graphs:
             graph_path = path / "graphs" / (graph.id + ".toml")
+            # Make copy and fill imported tables
+            new_path = path / "graphs" / (graph.id + "_temp.toml")
+            with open(new_path, "w") as f:
+                tables = ",".join(f'"{t.name}"' for t in graph.tables)
+                string = f"include_tables = [{tables}]\n"
+                f.write(string)
+
+                f.write(graph_path.read_text())
+
             try:
-                make_split(str(conf_path), str(graph_path), output_base / (graph.name + ".png"))
+                make_split(str(conf_path), str(new_path), output_base / (graph.name + ".png"))
             except Exception as exc:
                 raise Exception(f'Failed to generate graph "{graph.name}": {exc}')
 
@@ -168,7 +177,9 @@ class TemplateAndProcess:
             dialog.open = False
             self._page.update()
 
-        dialog = ft.AlertDialog(title=ft.Text(title), content=content, actions=[ft.Button(content="Close", on_click=lambda _: close())])
+        dialog = ft.AlertDialog(
+            title=ft.Text(title), content=content, actions=[ft.Button(content="Close", on_click=lambda _: close())]
+        )
 
         self._page.overlay.append(dialog)
 

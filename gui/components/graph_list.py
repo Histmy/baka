@@ -67,6 +67,9 @@ class GraphList:
             ),
         )
 
+    def deselect(self):
+        self._state.selected_graph.set(None)
+
     def _rebuild(self):
         self._list.controls.clear()
 

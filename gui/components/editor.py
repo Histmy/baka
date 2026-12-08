@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import flet as ft
 import flet_code_editor_dsl as ce
 
@@ -7,29 +5,16 @@ from gui import app_state
 
 TOML_RULES = [
     # Table headers
-    ce.HighlightRule(
-        r"^\s*\[\[?[^\]]+\]\]?", "#DCDCAA"
-    ),
-
+    ce.HighlightRule(r"^\s*\[\[?[^\]]+\]\]?", "#DCDCAA"),
     # Strings and comments, matched together to handle overlap
-    ce.HighlightRule(
-        r'"(?:[^"\\]|\\.)*"|\'[^\']*\'', "#CE9178"
-    ),
+    ce.HighlightRule(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'', "#CE9178"),
     ce.HighlightRule(r"#.*$", "#6A9955"),
-
     # Keys
-    ce.HighlightRule(
-        r"[a-zA-Z0-9_.-]+(?=\s*=)", "#9CDCFE"
-    ),
-
+    ce.HighlightRule(r"[a-zA-Z0-9_.-]+(?=\s*=)", "#9CDCFE"),
     # Booleans
     ce.HighlightRule(r"\b(true|false)\b", "#569CD6"),
-
     # Numbers
-    ce.HighlightRule(
-        r"[-+]?\b\d[\d_]*(?:\.\d+)?\b", "#B5CEA8"
-    ),
-
+    ce.HighlightRule(r"[-+]?\b\d[\d_]*(?:\.\d+)?\b", "#B5CEA8"),
     # Operators
     ce.HighlightRule(r"[=,]", "#D4D4D4"),
 ]
@@ -50,8 +35,6 @@ class Editor:
         )
 
     def build(self):
-        self._state.selected_graph.register(self._select_graph)
-
         return ft.Container(
             content=self._editor,
             expand=True,
@@ -64,20 +47,6 @@ class Editor:
         self._editor.value = new_content
         self._editor.update()
 
-    def _select_graph(self):
-        selected_graph = self._state.selected_graph.get()
-        if selected_graph is None:
-            self.change_content("")
-            return
-
-        toml_path = Path(self._state.dir) / "graphs" / (selected_graph.id + ".toml")
-
-        try:
-            with open(toml_path, "r") as f:
-                content = f.read()
-        except FileNotFoundError:
-            # TODO: Show the error somewhere
-            self.change_content("")
-            return
-
-        self.change_content(content)
+    def get_content(self) -> str:
+        """Retrieve the current content of the editor."""
+        return self._editor.value

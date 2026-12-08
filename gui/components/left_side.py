@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -22,6 +23,7 @@ class LeftSide:
         self._selected_type: Optional[Literal["workbook", "table"]] = None
         self._selected_id: Optional[str] = None
         self._ticked_table_ids: set[str] = set()
+        self._listener: Optional[Callable[[Optional[str]], None]] = None
 
         # Native file picker for adding workbooks
         self._wb_picker = ft.FilePicker()
@@ -85,6 +87,18 @@ class LeftSide:
             ),
         )
 
+    def deselect(self):
+        self._selected_id = None
+        self._selected_type = None
+        self._edit_btn.disabled = True
+        self._delete_btn.disabled = True
+        self._page.update()
+        self._rebuild_tree()
+
+    def register_selection_listener(self, listener: Callable[[Optional[str]], None]):
+        """Register a callback to be called when the selection changes."""
+        self._listener = listener
+
     # ── selection ─────────────────────────────────────────────────────────────
 
     def _select_workbook(self, workbook_id: str):
@@ -93,6 +107,8 @@ class LeftSide:
         self._edit_btn.disabled = False
         self._delete_btn.disabled = False
         self._page.update()
+        if self._listener:
+            self._listener(None)
         self._rebuild_tree()
 
     def _select_table(self, table_id: str):
@@ -101,6 +117,8 @@ class LeftSide:
         self._edit_btn.disabled = False
         self._delete_btn.disabled = False
         self._page.update()
+        if self._listener:
+            self._listener(table_id)
         self._rebuild_tree()
 
     # ── tick (graph membership) ───────────────────────────────────────────────
@@ -156,7 +174,13 @@ class LeftSide:
         else:
             table = next((t for t in self._state.tables if t.id == self._selected_id), None)
             if table:
-                EditTableDialog(self._page, self._state.tables, table, open_callback=self._open_table, on_saved=self._rebuild_tree)
+                EditTableDialog(
+                    self._page,
+                    self._state.tables,
+                    table,
+                    open_callback=self._open_table,
+                    on_saved=self._rebuild_tree,
+                )
 
     def _open_table(self, table_id: str):
         path = Path(self._state.dir) / "tables" / (table_id + ".toml")
