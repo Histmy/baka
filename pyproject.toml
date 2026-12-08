@@ -1,8 +1,21 @@
 [project]
+dependencies = [
+	"attrs",
+	"flet",
+	"flet-code-editor",
+	"flet-code-editor-dsl",
+	"matplotlib",
+	"numpy",
+	"openpyxl",
+	"pandas",
+	"pydantic",
+	"python-docx",
+	"seaborn",
+	"tomli-w",
+]
 name = "baka"
 version = "0.1.0"
 description = "GUI and CLI tool for building and embedding graphs."
-dependencies = ["flet", "flet-code-editor", "flet-code-editor-dsl"]
 
 [tool.ruff.lint]
 ignore = ["UP045"]
